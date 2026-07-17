@@ -106,13 +106,40 @@
 
                             </div>
 
-                            <button
-                                class="btn btn-primary mt-4 {{ $tiket->stok <= 0 ? 'btn-disabled' : '' }}"
-                                {{ $tiket->stok <=0 ? 'disabled' : '' }}>
+                            @if($tiket->stok > 0)
 
-                                {{ $tiket->stok <=0 ? 'Habis Terjual' : 'Beli Sekarang' }}
+<form action="{{ route('orders.store') }}" method="POST" class="mt-4">
 
-                            </button>
+    @csrf
+
+    <input type="hidden" name="event_id" value="{{ $event->id }}">
+    <input type="hidden" name="tiket_id" value="{{ $tiket->id }}">
+
+    <label class="label">
+        <span class="label-text">Jumlah Tiket</span>
+    </label>
+
+    <input
+        type="number"
+        name="jumlah"
+        value="1"
+        min="1"
+        max="{{ $tiket->stok }}"
+        class="input input-bordered w-full mb-3">
+
+    <button type="submit" class="btn btn-primary w-full">
+        Beli Sekarang
+    </button>
+
+</form>
+
+@else
+
+<button class="btn btn-disabled w-full mt-4">
+    Habis Terjual
+</button>
+
+@endif
 
                         </div>
 

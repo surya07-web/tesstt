@@ -7,6 +7,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OrderController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,6 +28,16 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::resource('lokasi', LokasiController::class);
 });
 Route::resource('lokasi', LokasiController::class);
+
+Route::middleware('auth')->group(function () {
+
+    Route::post('/orders', [OrderController::class, 'store'])
+        ->name('orders.store');
+
+    Route::get('/orders', [OrderController::class, 'index'])
+        ->name('orders.index');
+
+});
 
 Route::prefix('admin')
     ->middleware(['auth'])
